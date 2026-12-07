@@ -8,6 +8,7 @@
 #include "esp_netif.h"
 #include "esp_sntp.h"
 #include "mqtt_client.h"
+#include "lwip/ip4_addr.h"
 
 /* ---------- CONFIGURATION ---------- */
 #define SIMULATION 1   /* 1 = Wokwi (broker public + pont) ; 0 = montage reel (broker du PC) */
@@ -34,6 +35,7 @@ static volatile bool s_new_conn = false;
 static esp_mqtt_client_handle_t s_client = NULL;
 static net_rx_cb_t s_rx_cb = NULL;
 static bool s_sntp_started = false;
+static esp_netif_t *s_netif = NULL;
 
 void net_set_rx_cb(net_rx_cb_t cb) { s_rx_cb = cb; }
 bool net_wifi_ok(void) { return s_wifi; }
@@ -148,6 +150,12 @@ static void wifi_evt(void *arg, esp_event_base_t base, int32_t id, void *data)
         ip_event_got_ip_t *ev = (ip_event_got_ip_t *)data;
         s_wifi = true;
         ESP_LOGI(TAG, "Wi-Fi connecte, IP " IPSTR, IP2STR(&ev->ip_info.ip));
+#if SIMULATION
+        esp_netif_dns_info_t dns = {0};
+        dns.ip.type = ESP_IPADDR_TYPE_V4;
+        IP4_ADDR(&dns.ip.u_addr.ip4, 8, 8, 8, 8);
+        ESP_ERROR_CHECK(esp_netif_set_dns_info(s_netif, ESP_NETIF_DNS_MAIN, &dns));
+#endif
         sntp_start_once();
         mqtt_start();
     }
@@ -157,7 +165,8 @@ void net_start(void)
 {
     ESP_ERROR_CHECK(esp_netif_init());
     ESP_ERROR_CHECK(esp_event_loop_create_default());
-    esp_netif_create_default_wifi_sta();
+    s_netif = esp_netif_create_default_wifi_sta();
+    ESP_ERROR_CHECK(s_netif ? ESP_OK : ESP_FAIL);
 
     wifi_init_config_t wcfg = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&wcfg));

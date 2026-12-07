@@ -1,0 +1,1671 @@
+[
+    {
+        "id": "96032e8c4dc08124",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "tabT",
+        "type": "tab",
+        "label": "Topics serre",
+        "disabled": true,
+        "info": ""
+    },
+    {
+        "id": "tabD",
+        "type": "tab",
+        "label": "Dashboard",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "brkT",
+        "type": "mqtt-broker",
+        "name": "Mosquitto local",
+        "broker": "127.0.0.1",
+        "port": "1884",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "uiBase",
+        "type": "ui-base",
+        "name": "Serre",
+        "path": "/dashboard",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "navigationStyle": "default",
+        "titleBarStyle": "default"
+    },
+    {
+        "id": "uiTheme",
+        "type": "ui-theme",
+        "name": "Theme serre",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094ce",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "uiPage",
+        "type": "ui-page",
+        "name": "Serre",
+        "ui": "uiBase",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "uiTheme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "grpMes",
+        "type": "ui-group",
+        "name": "Mesures",
+        "page": "uiPage",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "grpCon",
+        "type": "ui-group",
+        "name": "Connexion",
+        "page": "uiPage",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "grpCrb",
+        "type": "ui-group",
+        "name": "Courbes",
+        "page": "uiPage",
+        "width": "12",
+        "height": "1",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "grpSta",
+        "type": "ui-group",
+        "name": "États confirmés",
+        "page": "uiPage",
+        "width": "6",
+        "height": "1",
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "grpAle",
+        "type": "ui-group",
+        "name": "Alertes",
+        "page": "uiPage",
+        "width": "12",
+        "height": "1",
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "7f08b840f5759e1b",
+        "type": "ui-group",
+        "name": "Commandes",
+        "page": "uiPage",
+        "width": "12",
+        "height": "1",
+        "order": 6,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "grpCmd",
+        "type": "ui-group",
+        "name": "Commandes",
+        "page": "uiPage",
+        "width": "12",
+        "height": "1",
+        "order": 6,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "injStart",
+        "type": "inject",
+        "z": "tabT",
+        "name": "Demarrage (status + state)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 190,
+        "y": 60,
+        "wires": [
+            [
+                "fnStatus",
+                "fnInit"
+            ]
+        ]
+    },
+    {
+        "id": "fnStatus",
+        "type": "function",
+        "z": "tabT",
+        "name": "status online (retain)",
+        "func": "msg.topic='iot/groupe1/serre/status';\nmsg.payload='online';\nmsg.retain=true;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 40,
+        "wires": [
+            [
+                "outPub"
+            ]
+        ]
+    },
+    {
+        "id": "fnInit",
+        "type": "function",
+        "z": "tabT",
+        "name": "state initial (retain)",
+        "func": "const def={mode:'AUTO',pump:false,vent:false,params:{soil_dry_threshold:30,temp_threshold:30,publish_period_s:5}};\nlet st=flow.get('state')||def;\nflow.set('state',st);\nreturn {topic:'iot/groupe1/serre/state',payload:Object.assign({ts:Math.floor(Date.now()/1000)},st),retain:true};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 90,
+        "wires": [
+            [
+                "outPub"
+            ]
+        ]
+    },
+    {
+        "id": "injTelem",
+        "type": "inject",
+        "z": "tabT",
+        "name": "Toutes les 5 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "3",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 160,
+        "wires": [
+            [
+                "fnTelem"
+            ]
+        ]
+    },
+    {
+        "id": "fnTelem",
+        "type": "function",
+        "z": "tabT",
+        "name": "telemetry JSON",
+        "func": "let seq=(flow.get('seq')||0)+1;\nflow.set('seq',seq);\nmsg.topic='iot/groupe1/serre/telemetry';\nmsg.payload={seq:seq,ts:Math.floor(Date.now()/1000),temperature:{value:Math.round((24+Math.random()*2)*10)/10,unit:'°C',valid:true},pressure:{value:1013.3,unit:'hPa',valid:true},soil_index:{value:Math.round(20+Math.random()*60),unit:'%',valid:true}};\nmsg.retain=false;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 160,
+        "wires": [
+            [
+                "outPub"
+            ]
+        ]
+    },
+    {
+        "id": "inCmd",
+        "type": "mqtt in",
+        "z": "tabT",
+        "name": "cmd",
+        "topic": "iot/groupe1/serre/cmd",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "brkT",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 260,
+        "wires": [
+            [
+                "fnCmd"
+            ]
+        ]
+    },
+    {
+        "id": "fnCmd",
+        "type": "function",
+        "z": "tabT",
+        "name": "valider cmd",
+        "func": "const T='iot/groupe1/serre/';\nconst def={mode:'AUTO',pump:false,vent:false,params:{soil_dry_threshold:30,temp_threshold:30,publish_period_s:5}};\nlet cur=flow.get('state')||def;\nlet st=JSON.parse(JSON.stringify(cur));\nconst c=msg.payload;\nlet err=null;\nif(typeof c!=='object'||c===null){err='commande non JSON';}\nelse{\n    if (c.mode !== undefined) { if (c.mode === 'AUTO' || c.mode === 'MANUEL') { st.mode = c.mode; if (c.mode === 'AUTO') { st.pump = false; st.vent = false; } } else { err = 'mode invalide'; } }\n if(!err&&(c.pump!==undefined||c.vent!==undefined)){\n  if(st.mode!=='MANUEL'){err='commande LED refusee en mode AUTO';}\n  else{\n   if(c.pump!==undefined){if(typeof c.pump==='boolean'){st.pump=c.pump;}else{err='pump doit etre booleen';}}\n   if(!err&&c.vent!==undefined){if(typeof c.vent==='boolean'){st.vent=c.vent;}else{err='vent doit etre booleen';}}\n  }\n }\n}\nif(!err){flow.set('state',st);cur=st;}\nconst ts=Math.floor(Date.now()/1000);\nconst out1={topic:T+'state',payload:Object.assign({ts:ts},cur),retain:true};\nlet out2=null;\nif(err){out2={topic:T+'alerts',payload:{ts:ts,type:'cmd_rejected',cause:err,state:'active'},retain:false};}\nreturn [out1,out2];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 260,
+        "wires": [
+            [
+                "outPub"
+            ],
+            [
+                "outPub"
+            ]
+        ]
+    },
+    {
+        "id": "inCfg",
+        "type": "mqtt in",
+        "z": "tabT",
+        "name": "config/set",
+        "topic": "iot/groupe1/serre/config/set",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "brkT",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 340,
+        "wires": [
+            [
+                "fnCfg"
+            ]
+        ]
+    },
+    {
+        "id": "fnCfg",
+        "type": "function",
+        "z": "tabT",
+        "name": "valider config",
+        "func": "const T='iot/groupe1/serre/';\nconst def={mode:'AUTO',pump:false,vent:false,params:{soil_dry_threshold:30,temp_threshold:30,publish_period_s:5}};\nlet cur=flow.get('state')||def;\nlet st=JSON.parse(JSON.stringify(cur));\nconst c=msg.payload;\nlet err=null;\nfunction chk(k,min,max){if(c[k]===undefined)return;if(typeof c[k]==='number'&&c[k]>=min&&c[k]<=max){st.params[k]=c[k];}else{err=k+' hors plage ('+min+'..'+max+')';}}\nif(typeof c!=='object'||c===null){err='config non JSON';}\nelse{chk('soil_dry_threshold',0,100);chk('temp_threshold',0,80);chk('publish_period_s',1,3600);}\nif(!err){flow.set('state',st);cur=st;}\nconst ts=Math.floor(Date.now()/1000);\nconst out1={topic:T+'state',payload:Object.assign({ts:ts},cur),retain:true};\nlet out2=null;\nif(err){out2={topic:T+'alerts',payload:{ts:ts,type:'config_rejected',cause:err,state:'active'},retain:false};}\nreturn [out1,out2];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 340,
+        "wires": [
+            [
+                "outPub"
+            ],
+            [
+                "outPub"
+            ]
+        ]
+    },
+    {
+        "id": "outPub",
+        "type": "mqtt out",
+        "z": "tabT",
+        "name": "publier",
+        "topic": "",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "brkT",
+        "x": 640,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "inAll",
+        "type": "mqtt in",
+        "z": "tabT",
+        "name": "tout (#)",
+        "topic": "iot/groupe1/serre/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "brkT",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 440,
+        "wires": [
+            [
+                "dbgAll"
+            ]
+        ]
+    },
+    {
+        "id": "dbgAll",
+        "type": "debug",
+        "z": "tabT",
+        "name": "debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 340,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "t1",
+        "type": "inject",
+        "z": "tabT",
+        "name": "TEST cmd : MANUEL + pompe ON",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "iot/groupe1/serre/cmd",
+        "payload": "{\"mode\":\"MANUEL\",\"pump\":true,\"vent\":false}",
+        "payloadType": "json",
+        "x": 220,
+        "y": 520,
+        "wires": [
+            [
+                "outPub"
+            ]
+        ]
+    },
+    {
+        "id": "t2",
+        "type": "inject",
+        "z": "tabT",
+        "name": "TEST cmd : AUTO",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "iot/groupe1/serre/cmd",
+        "payload": "{\"mode\":\"AUTO\"}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 560,
+        "wires": [
+            [
+                "outPub"
+            ]
+        ]
+    },
+    {
+        "id": "t3",
+        "type": "inject",
+        "z": "tabT",
+        "name": "TEST cmd invalide : mode TURBO",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "iot/groupe1/serre/cmd",
+        "payload": "{\"mode\":\"TURBO\"}",
+        "payloadType": "json",
+        "x": 230,
+        "y": 600,
+        "wires": [
+            [
+                "outPub"
+            ]
+        ]
+    },
+    {
+        "id": "t4",
+        "type": "inject",
+        "z": "tabT",
+        "name": "TEST config : seuils valides",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "iot/groupe1/serre/config/set",
+        "payload": "{\"soil_dry_threshold\":35,\"temp_threshold\":28,\"publish_period_s\":10}",
+        "payloadType": "json",
+        "x": 210,
+        "y": 640,
+        "wires": [
+            [
+                "outPub"
+            ]
+        ]
+    },
+    {
+        "id": "t5",
+        "type": "inject",
+        "z": "tabT",
+        "name": "TEST config invalide : seuil 150",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "iot/groupe1/serre/config/set",
+        "payload": "{\"soil_dry_threshold\":150}",
+        "payloadType": "json",
+        "x": 230,
+        "y": 680,
+        "wires": [
+            [
+                "outPub"
+            ]
+        ]
+    },
+    {
+        "id": "e00b486d53569780",
+        "type": "inject",
+        "z": "tabT",
+        "name": "TEST cmd : MANUEL + pompe off",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "iot/groupe1/serre/cmd",
+        "payload": "{\"mode\":\"MANUEL\",\"pump\":false,\"vent\":false}",
+        "payloadType": "json",
+        "x": 220,
+        "y": 760,
+        "wires": [
+            [
+                "outPub"
+            ]
+        ]
+    },
+    {
+        "id": "inTel",
+        "type": "mqtt in",
+        "z": "tabD",
+        "name": "telemetry",
+        "topic": "iot/groupe1/serre/telemetry",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "brkT",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "fnTel"
+            ]
+        ]
+    },
+    {
+        "id": "fnTel",
+        "type": "function",
+        "z": "tabD",
+        "name": "extraire mesures",
+        "func": "const p = msg.payload;\nif (typeof p !== 'object' || p === null) return null;\nflow.set('lastSeen', Date.now());\nconst T = p.temperature, P = p.pressure, S = p.soil_index;\nconst okT = !!(T && T.valid === true && typeof T.value === 'number');\nconst okP = !!(P && P.valid === true && typeof P.value === 'number');\nconst okS = !!(S && S.valid === true && typeof S.value === 'number');\nlet lost = flow.get('lost') || 0;\nconst last = flow.get('lastSeq');\nif (typeof p.seq === 'number') {\n  if (last !== undefined && p.seq > last + 1) lost += p.seq - last - 1;\n  flow.set('lastSeq', p.seq);\n  flow.set('lost', lost);\n}\nconst o1 = okT ? { payload: T.value, topic: 'Température' } : null;\nconst o2 = okP ? { payload: P.value, topic: 'Pression' } : null;\nconst o3 = okS ? { payload: S.value, topic: 'Sol' } : null;\nconst o4 = { payload: 'Validité : T ' + (okT ? 'ok' : 'INVALIDE') + ' | P ' + (okP ? 'ok' : 'INVALIDE') + ' | Sol ' + (okS ? 'ok' : 'INVALIDE') };\nconst o5 = { payload: 'Dernier seq : ' + p.seq + ' | messages perdus : ' + lost };\nreturn [o1, o2, o3, o4, o5];",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 100,
+        "wires": [
+            [
+                "gT",
+                "chT"
+            ],
+            [
+                "tP",
+                "chP"
+            ],
+            [
+                "gS",
+                "chS"
+            ],
+            [
+                "tV"
+            ],
+            [
+                "tSeq"
+            ]
+        ]
+    },
+    {
+        "id": "gT",
+        "type": "ui-gauge",
+        "z": "tabD",
+        "name": "Température",
+        "group": "grpMes",
+        "order": 1,
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Température",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "30",
+                "color": "#ffc800"
+            },
+            {
+                "from": "40",
+                "color": "#ea5353"
+            }
+        ],
+        "min": 0,
+        "max": 50,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 590,
+        "y": 40,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "gS",
+        "type": "ui-gauge",
+        "z": "tabD",
+        "name": "Indice de sol",
+        "group": "grpMes",
+        "order": 2,
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Indice de sol (relatif)",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ea5353"
+            },
+            {
+                "from": "30",
+                "color": "#ffc800"
+            },
+            {
+                "from": "60",
+                "color": "#5cd65c"
+            }
+        ],
+        "min": 0,
+        "max": 100,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 590,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "tP",
+        "type": "ui-text",
+        "z": "tabD",
+        "group": "grpMes",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "name": "Pression",
+        "label": "Pression",
+        "format": "{{msg.payload}} hPa",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 590,
+        "y": 190,
+        "wires": []
+    },
+    {
+        "id": "tV",
+        "type": "ui-text",
+        "z": "tabD",
+        "group": "grpMes",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "name": "Validité",
+        "label": "Lectures",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 590,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "chT",
+        "type": "ui-chart",
+        "z": "tabD",
+        "group": "grpCrb",
+        "name": "Courbe température",
+        "label": "Température (°C)",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "°C",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff7f0e",
+            "#2ca02c"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 4,
+        "height": 4,
+        "className": "",
+        "interpolation": "linear",
+        "x": 590,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "chP",
+        "type": "ui-chart",
+        "z": "tabD",
+        "group": "grpCrb",
+        "name": "Courbe pression",
+        "label": "Pression (hPa)",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "hPa",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#ff7f0e",
+            "#0095ff",
+            "#2ca02c"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 4,
+        "height": 4,
+        "className": "",
+        "interpolation": "linear",
+        "x": 590,
+        "y": 350,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "chS",
+        "type": "ui-chart",
+        "z": "tabD",
+        "group": "grpCrb",
+        "name": "Courbe sol",
+        "label": "Indice de sol (%)",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "%",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#2ca02c",
+            "#0095ff",
+            "#ff7f0e"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 4,
+        "height": 4,
+        "className": "",
+        "interpolation": "linear",
+        "x": 590,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "inSta",
+        "type": "mqtt in",
+        "z": "tabD",
+        "name": "status",
+        "topic": "iot/groupe1/serre/status",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "brkT",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 480,
+        "wires": [
+            [
+                "fnSta"
+            ]
+        ]
+    },
+    {
+        "id": "fnSta",
+        "type": "function",
+        "z": "tabD",
+        "name": "online / offline",
+        "func": "const s = String(msg.payload).trim().toLowerCase();\nif (s === 'online') msg.payload = 'ESP32 : EN LIGNE';\nelse if (s === 'offline') msg.payload = 'ESP32 : HORS LIGNE';\nelse msg.payload = 'ESP32 : état inconnu (' + s + ')';\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 480,
+        "wires": [
+            [
+                "tCon"
+            ]
+        ]
+    },
+    {
+        "id": "tCon",
+        "type": "ui-text",
+        "z": "tabD",
+        "group": "grpCon",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "name": "Connexion",
+        "label": "Connexion",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 590,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "injAge",
+        "type": "inject",
+        "z": "tabD",
+        "name": "chaque seconde",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 560,
+        "wires": [
+            [
+                "fnAge"
+            ]
+        ]
+    },
+    {
+        "id": "fnAge",
+        "type": "function",
+        "z": "tabD",
+        "name": "données anciennes ?",
+        "func": "const t = flow.get('lastSeen');\nif (!t) return { payload: 'AUCUNE DONNÉE REÇUE' };\nconst age = Math.round((Date.now() - t) / 1000);\nconst per = flow.get('period') || 5;\nreturn { payload: age > 3 * per ? 'DONNÉES ANCIENNES (' + age + ' s)' : 'Données fraîches (' + age + ' s)' };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 560,
+        "wires": [
+            [
+                "tAge"
+            ]
+        ]
+    },
+    {
+        "id": "tAge",
+        "type": "ui-text",
+        "z": "tabD",
+        "group": "grpCon",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "name": "Fraîcheur",
+        "label": "Fraîcheur",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 590,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "tSeq",
+        "type": "ui-text",
+        "z": "tabD",
+        "group": "grpCon",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "name": "Séquence",
+        "label": "Suivi",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 590,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "inSt",
+        "type": "mqtt in",
+        "z": "tabD",
+        "name": "state",
+        "topic": "iot/groupe1/serre/state",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "brkT",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 770,
+        "y": 240,
+        "wires": [
+            [
+                "fnSt"
+            ]
+        ]
+    },
+    {
+        "id": "fnSt",
+        "type": "function",
+        "z": "tabD",
+        "name": "extraire état",
+        "func": "const p = msg.payload;\nif (typeof p !== 'object' || p === null) return null;\nconst pa = p.params || {};\nif (typeof pa.publish_period_s === 'number') flow.set('period', pa.publish_period_s);\nconst o1 = { payload: 'Mode : ' + p.mode };\nconst o2 = { payload: p.pump ? '🟢 Pompe d\\'arrosage : ALLUMÉE' : '⚫ Pompe d\\'arrosage : éteinte' };\nconst o3 = { payload: p.vent ? '🟢 Ventilation : ALLUMÉE' : '⚫ Ventilation : éteinte' };\nconst o4 = { payload: 'Seuil sol sec : ' + pa.soil_dry_threshold + ' % | Seuil température : ' + pa.temp_threshold + ' °C | Période : ' + pa.publish_period_s + ' s' };\nreturn [o1, o2, o3, o4];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 240,
+        "wires": [
+            [
+                "tMode"
+            ],
+            [
+                "tPump"
+            ],
+            [
+                "tVent"
+            ],
+            [
+                "tPar"
+            ]
+        ]
+    },
+    {
+        "id": "tMode",
+        "type": "ui-text",
+        "z": "tabD",
+        "group": "grpSta",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "name": "Mode",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1220,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "tPump",
+        "type": "ui-text",
+        "z": "tabD",
+        "group": "grpSta",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "name": "Pompe",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1220,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "tVent",
+        "type": "ui-text",
+        "z": "tabD",
+        "group": "grpSta",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "name": "Ventilation",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1230,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "tPar",
+        "type": "ui-text",
+        "z": "tabD",
+        "group": "grpSta",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "name": "Paramètres",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1230,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "inAl",
+        "type": "mqtt in",
+        "z": "tabD",
+        "name": "alerts",
+        "topic": "iot/groupe1/serre/alerts",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "brkT",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 770,
+        "y": 400,
+        "wires": [
+            [
+                "fnAl"
+            ]
+        ]
+    },
+    {
+        "id": "fnAl",
+        "type": "function",
+        "z": "tabD",
+        "name": "journal des alertes",
+        "func": "const p = msg.payload;\nif (typeof p !== 'object' || p === null) return null;\nconst key = p.ts + '|' + p.type + '|' + p.cause;\nif (flow.get('lastAlertKey') === key) return null;\nflow.set('lastAlertKey', key);\nlet j = flow.get('journal') || [];\nj.unshift({ id: key + '|' + j.length, time: new Date((p.ts || Date.now() / 1000) * 1000).toLocaleTimeString('fr-FR'), type: p.type, cause: p.cause, state: p.state });\nj = j.slice(0, 10);\nflow.set('journal', j);\nreturn { payload: j };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 990,
+        "y": 400,
+        "wires": [
+            [
+                "tplAl"
+            ]
+        ]
+    },
+    {
+        "id": "tplAl",
+        "type": "ui-template",
+        "z": "tabD",
+        "group": "grpAle",
+        "page": "",
+        "ui": "",
+        "name": "Journal",
+        "order": 1,
+        "width": 12,
+        "height": 1,
+        "head": "",
+        "format": "<template>\n  <div>\n    <div v-if=\"!msg || !msg.payload || msg.payload.length === 0\">Aucune alerte</div>\n    <div v-for=\"a in (msg && msg.payload) || []\" :key=\"a.id\">{{ a.time }} - {{ a.type }} : {{ a.cause }} ({{ a.state }})</div>\n  </div>\n</template>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1220,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "swMode",
+        "type": "ui-switch",
+        "z": "tabD",
+        "name": "Mode",
+        "label": "Mode MANUEL (sinon AUTO)",
+        "group": "grpCmd",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "mode",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "onvalue": "MANUEL",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "AUTO",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 1010,
+        "y": 720,
+        "wires": [
+            [
+                "fnCmdOut"
+            ]
+        ]
+    },
+    {
+        "id": "swPump",
+        "type": "ui-switch",
+        "z": "tabD",
+        "name": "Pompe",
+        "label": "Pompe d'arrosage",
+        "group": "grpCmd",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "pump",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "onvalue": true,
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": false,
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1010,
+        "y": 760,
+        "wires": [
+            [
+                "fnCmdOut"
+            ]
+        ]
+    },
+    {
+        "id": "swVent",
+        "type": "ui-switch",
+        "z": "tabD",
+        "name": "Ventilation",
+        "label": "Ventilation",
+        "group": "grpCmd",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "vent",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "onvalue": true,
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": false,
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1020,
+        "y": 800,
+        "wires": [
+            [
+                "fnCmdOut"
+            ]
+        ]
+    },
+    {
+        "id": "slSoil",
+        "type": "ui-slider",
+        "z": "tabD",
+        "group": "grpCmd",
+        "name": "Seuil sol sec",
+        "label": "Seuil sol sec (%)",
+        "tooltip": "",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "outs": "end",
+        "topic": "soil_dry_threshold",
+        "topicType": "str",
+        "thumbLabel": "true",
+        "showTicks": "always",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "x": 1020,
+        "y": 840,
+        "wires": [
+            [
+                "fnCmdOut"
+            ]
+        ]
+    },
+    {
+        "id": "slTemp",
+        "type": "ui-slider",
+        "z": "tabD",
+        "group": "grpCmd",
+        "name": "Seuil température",
+        "label": "Seuil température (°C)",
+        "tooltip": "",
+        "order": 5,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "outs": "end",
+        "topic": "temp_threshold",
+        "topicType": "str",
+        "thumbLabel": "true",
+        "showTicks": "always",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "x": 1040,
+        "y": 880,
+        "wires": [
+            [
+                "fnCmdOut"
+            ]
+        ]
+    },
+    {
+        "id": "niPer",
+        "type": "ui-slider",
+        "z": "tabD",
+        "group": "grpCmd",
+        "name": "Période",
+        "label": "Période de publication (s)",
+        "tooltip": "",
+        "order": 6,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "outs": "end",
+        "topic": "publish_period_s",
+        "topicType": "str",
+        "thumbLabel": "true",
+        "showTicks": "always",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "x": 1010,
+        "y": 920,
+        "wires": [
+            [
+                "fnCmdOut"
+            ]
+        ]
+    },
+    {
+        "id": "fnCmdOut",
+        "type": "function",
+        "z": "tabD",
+        "name": "construire la demande",
+        "func": "const key = msg.topic;\nconst val = msg.payload;\nconst cmdKeys = ['mode', 'pump', 'vent'];\nconst T = 'iot/groupe1/serre/';\nconst body = {};\nbody[key] = val;\nreturn { topic: T + (cmdKeys.indexOf(key) >= 0 ? 'cmd' : 'config/set'), payload: body, qos: 1, retain: false };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1270,
+        "y": 820,
+        "wires": [
+            [
+                "pubCmd",
+                "dbgCmd"
+            ]
+        ]
+    },
+    {
+        "id": "pubCmd",
+        "type": "mqtt out",
+        "z": "tabD",
+        "name": "publier demande",
+        "topic": "",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "brkT",
+        "x": 1500,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "dbgCmd",
+        "type": "debug",
+        "z": "tabD",
+        "name": "demande envoyée",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 1500,
+        "y": 850,
+        "wires": []
+    },
+    {
+        "id": "inSt2",
+        "type": "mqtt in",
+        "z": "tabD",
+        "name": "state (widgets)",
+        "topic": "iot/groupe1/serre/state",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "brkT",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 590,
+        "y": 820,
+        "wires": [
+            [
+                "fnSt2"
+            ]
+        ]
+    },
+    {
+        "id": "fnSt2",
+        "type": "function",
+        "z": "tabD",
+        "name": "état vers widgets",
+        "func": "const p = msg.payload;\nif (typeof p !== 'object' || p === null) return null;\nconst pa = p.params || {};\nreturn [\n  { payload: p.mode },\n  { payload: !!p.pump },\n  { payload: !!p.vent },\n  (typeof pa.soil_dry_threshold === 'number') ? { payload: pa.soil_dry_threshold } : null,\n  (typeof pa.temp_threshold === 'number') ? { payload: pa.temp_threshold } : null,\n  (typeof pa.publish_period_s === 'number') ? { payload: pa.publish_period_s } : null\n];",
+        "outputs": 6,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 820,
+        "wires": [
+            [
+                "swMode"
+            ],
+            [
+                "swPump"
+            ],
+            [
+                "swVent"
+            ],
+            [
+                "slSoil"
+            ],
+            [
+                "slTemp"
+            ],
+            [
+                "niPer"
+            ]
+        ]
+    },
+    {
+        "id": "88c21718f6b91e2b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]
